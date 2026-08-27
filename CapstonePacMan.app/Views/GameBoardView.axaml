@@ -3,9 +3,14 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:CapstonePacMan.app.ViewModels"
     xmlns:models="using:CapstonePacMan.app.Models"
+    xmlns:conv="using:CapstonePacMan.app.Converters"
     x:DataType="vm:GameBoardViewModel"
     x:Class="CapstonePacMan.app.Views.GameBoardView"
     Focusable="True">
+
+    <UserControl.Resources>
+        <conv:GhostToImageConverter x:Key="GhostImageConverter"/>
+    </UserControl.Resources>
 
     <Canvas Width="672" Height="592">
 
@@ -92,6 +97,14 @@
                                 Canvas.Left="0"
                                 Canvas.Top="0"
                                 IsVisible="{Binding IsCherry}" />
+
+                            <Image
+                                Width="24"
+                                Height="24"
+                                Source="/Assets/pacman-art/other/strawberry.png"
+                                Canvas.Left="0"
+                                Canvas.Top="0"
+                                IsVisible="{Binding IsStrawberry}" />
                         </Canvas>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
@@ -145,7 +158,7 @@
                         <Image
                             Width="24"
                             Height="24"
-                            Source="{Binding Image}">
+                            Source="{Binding Converter={StaticResource GhostImageConverter}}">
                             <Image.RenderTransform>
                                 <TranslateTransform X="{Binding ScreenX}" Y="{Binding ScreenY}" />
                             </Image.RenderTransform>

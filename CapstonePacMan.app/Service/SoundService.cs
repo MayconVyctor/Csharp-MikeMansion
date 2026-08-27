@@ -1,40 +1,39 @@
 using NetCoreAudio;
 using System;
 
-namespace CapstonePacMan.app.Models 
+namespace CapstonePacMan.app.Services
 {
-    public static class SoundManager
+    public class SoundService : ISoundService
     {
-        private static Player _sfxPlayer = new Player();
-        private static Player _chompPlayer = new Player(); 
+        private Player _sfxPlayer = new Player();
+        private Player _chompPlayer = new Player(); 
 
-        public static void PlayBeginning()
+        public void PlayBeginning()
         {
             _sfxPlayer.Play("Assets/pacman-art/sounds/pacman-beginning/pacman_beginning.wav");
         }
 
-        public static void PlayChomp()
+        public void PlayChomp()
         {
-
             _chompPlayer.Play("Assets/pacman-art/sounds/pacman-chomp/pacman_chomp.wav");
         }
 
-        public static void PlayDeath()
+        public void PlayDeath()
         {
             _sfxPlayer.Play("Assets/pacman-art/sounds/pacman-death/pacman_death.wav");
         }
 
-        public static void PlayEatFruit()
+        public void PlayEatFruit()
         {
             _sfxPlayer.Play("Assets/pacman-art/sounds/pacman-eatfruit/pacman_eatfruit.wav");
         }
 
-        public static void PlayEatGhost()
+        public void PlayEatGhost()
         {
             _sfxPlayer.Play("Assets/pacman-art/sounds/pacman-eatghost/pacman_eatghost.wav");
         }
         
-        public static void PlayIntermission()
+        public void PlayIntermission()
         {
             _sfxPlayer.Play("Assets/pacman-art/sounds/pacman-intermission/pacman_intermission.wav");
         }

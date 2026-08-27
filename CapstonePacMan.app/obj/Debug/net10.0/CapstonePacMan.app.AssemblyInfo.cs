@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CapstonePacMan.app")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f0ac93c82c75a898564e02c0b5b583f3157f7a12")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b8816bf085a3c606db3c3a008a5b4cbc80e9fc30")]
 [assembly: System.Reflection.AssemblyProductAttribute("CapstonePacMan.app")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CapstonePacMan.app")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

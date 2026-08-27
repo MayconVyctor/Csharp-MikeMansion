@@ -20,6 +20,7 @@ public class Tile : INotifyPropertyChanged
             OnPropertyChanged(nameof(IsPellet));
             OnPropertyChanged(nameof(IsPowerPellet));
             OnPropertyChanged(nameof(IsCherry));
+            OnPropertyChanged(nameof(IsStrawberry));
         }
     }
 
@@ -27,6 +28,7 @@ public class Tile : INotifyPropertyChanged
     public bool IsPellet => Type == TileType.Pellet;
     public bool IsPowerPellet => Type == TileType.PowerPellet;
     public bool IsCherry => Type == TileType.Cherry;
+    public bool IsStrawberry => Type == TileType.Strawberry;
 
     public double ScreenX => X * 24;
     public double ScreenY => Y * 24;

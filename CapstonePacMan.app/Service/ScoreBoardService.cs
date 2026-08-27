@@ -7,7 +7,7 @@ using CapstonePacMan.app.Models;
 
 namespace CapstonePacMan.app.Services;
 
-public class ScoreBoardService
+public class ScoreBoardService : IScoreBoardService
 {
     private const int MaximumScores = 5;
     private readonly string _filePath;

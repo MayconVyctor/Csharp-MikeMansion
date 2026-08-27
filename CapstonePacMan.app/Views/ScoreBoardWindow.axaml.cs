@@ -8,10 +8,14 @@ namespace CapstonePacMan.app.Views;
 
 public partial class ScoreBoardWindow : Window
 {
-    public ScoreBoardWindow()
+    public ScoreBoardWindow() : this(new ScoreBoardService())
+    {
+    }
+
+    public ScoreBoardWindow(IScoreBoardService scoreBoardService)
     {
         InitializeComponent();
-        ScoresList.ItemsSource = new ScoreBoardService()
+        ScoresList.ItemsSource = scoreBoardService
             .LoadScores()
             .Select((entry, index) => new ScoreBoardRow
             {

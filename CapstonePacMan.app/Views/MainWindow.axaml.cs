@@ -20,7 +20,7 @@ public partial class MainWindow : Window
 
     private async void OnScoreBoardClick(object? sender, RoutedEventArgs e)
     {
-        var window = new ScoreBoardWindow();
+        var window = new ScoreBoardWindow(new CapstonePacMan.app.Services.ScoreBoardService());
         await window.ShowDialog(this);
     }
 
@@ -28,9 +28,14 @@ public partial class MainWindow : Window
     {
         if (DataContext is MainViewModel viewModel)
         {
+            var soundService = new CapstonePacMan.app.Services.SoundService();
+            var scoreBoardService = new CapstonePacMan.app.Services.ScoreBoardService();
+            
             GameContent.Content = new GameBoardView(
                 viewModel.SelectedLevel,
-                viewModel.SelectedDifficulty);
+                viewModel.SelectedDifficulty,
+                soundService,
+                scoreBoardService);
             viewModel.IsInMenu = false;
         }
     }

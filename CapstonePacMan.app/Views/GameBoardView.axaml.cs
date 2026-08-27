@@ -7,21 +7,23 @@ namespace CapstonePacMan.app.Views;
 
 public partial class GameBoardView : UserControl
 {
-    public GameBoardView() : this(1, "Normal")
+    private readonly IScoreBoardService _scoreBoardService;
+
+    public GameBoardView() : this(1, "Normal", new SoundService(), new ScoreBoardService())
     {
     }
 
-    public GameBoardView(int level, string difficulty)
-    
+    public GameBoardView(int level, string difficulty, ISoundService soundService, IScoreBoardService scoreBoardService)
     {
+        _scoreBoardService = scoreBoardService;
         InitializeComponent();
-        var vm = new GameBoardViewModel(level, difficulty);
+        var vm = new GameBoardViewModel(level, difficulty, soundService);
         DataContext = vm;
         KeyDown += OnKeyDown;
         AttachedToVisualTree += (_, _) => Focus();
 
-        vm.GameOver += async () => await ShowEndPopup(vm, "FIM DE JOGO");
-        vm.GameWon += async () => await ShowEndPopup(vm, "VOCE VENCEU!");
+        vm.GameOverEvent += async () => await ShowEndPopup(vm, "FIM DE JOGO");
+        vm.GameWonEvent += async () => await ShowEndPopup(vm, "VOCE VENCEU!");
     }
 
     private async System.Threading.Tasks.Task ShowEndPopup(GameBoardViewModel vm, string message)
@@ -37,7 +39,7 @@ public partial class GameBoardView : UserControl
 
         if (result == "restart")
         {
-            new ScoreBoardService().SaveScore(popup.PlayerName, vm.Score);
+            _scoreBoardService.SaveScore(popup.PlayerName, vm.Score);
             vm.ResetGame();
         }
     }
@@ -55,19 +57,19 @@ public partial class GameBoardView : UserControl
             switch (e.Key)
             {
                 case Key.Up:
-                    vm.ChangePacmanDirection("Up");
+                    vm.ChangePacmanDirection(CapstonePacMan.app.Models.Direction.Up);
                     break;
 
                 case Key.Down:
-                    vm.ChangePacmanDirection("Down");
+                    vm.ChangePacmanDirection(CapstonePacMan.app.Models.Direction.Down);
                     break;
 
                 case Key.Left:
-                    vm.ChangePacmanDirection("Left");
+                    vm.ChangePacmanDirection(CapstonePacMan.app.Models.Direction.Left);
                     break;
 
                 case Key.Right:
-                    vm.ChangePacmanDirection("Right");
+                    vm.ChangePacmanDirection(CapstonePacMan.app.Models.Direction.Right);
                     break;
             }
         }

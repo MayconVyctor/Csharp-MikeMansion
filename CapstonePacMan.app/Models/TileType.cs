@@ -6,6 +6,7 @@ namespace CapstonePacMan.app.Models
     Pellet,
     PowerPellet,
     Cherry,
+    Strawberry,
 
     GhostSpawn,
     PacManSpawn
