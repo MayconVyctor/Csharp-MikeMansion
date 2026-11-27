@@ -14,7 +14,7 @@ Jogo desktop inspirado na mecanica classica do Pac-Man com tematica propria, des
 
 ## Sobre o Jogo
 
-Mike Mansion e uma reinterpretacao do classico arcade Pac-Man. O jogador controla o personagem Mike, explorando os corredores de uma mansao assombrada. O objetivo e coletar todas as moedas e itens especiais espalhados pelo labirinto, desviando dos fantasmas que patrulham a mansao.
+Mike Mansion e uma reinterpretacao do classico arcade Pac-Man, o jogador controla o personagem Mike, explorando os corredores de uma mansao assombrada. O objetivo e coletar todas as moedas e itens especiais espalhados pelo labirinto, desviando dos fantasmas que patrulham a mansao.
 
 Ao coletar os itens especiais de poder (Power Pellets), os fantasmas entram no modo vulneravel e podem ser capturados por tempo limitado, garantindo pontos extras. O jogo conta tambem com itens de bonificacao aleatoria (como o controle de videogame e a cereja/strawberry), selecao de mapas e historico de pontuacoes.
 
